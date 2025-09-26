@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Animasi Busur Lingkaran</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 20px;
+      background: #f4f4f4;
+    }
+    h1 {
+      color: #333;
+    }
+    canvas {
+      border: 2px solid #333;
+      margin: 20px 0;
+      background: white;
+    }
+    .controls {
+      margin: 10px;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    #qrcode {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Animasi Busur Lingkaran</h1>
+  <p><b>Nama:</b> Restu Dwiky Gustia Putra<br>
+     <b>NIM:</b> 230210101067</p>
+  <canvas id="circleCanvas" width="400" height="400"></canvas>
+  
+  <div class="controls">
+    <label for="angle">Masukkan sudut (0 - 360): </label>
+    <input type="number" id="angle" min="0" max="360" value="0">
+    <br><br>
+    <button id="plotBtn" style="background:#4CAF50;color:white;">Plot</button>
+    <button id="resetBtn" style="background:#f39c12;color:white;">Reset</button>
+    <button id="saveBtn" style="background:#3498db;color:white;">Simpan</button>
+  </div>
+  
+  <div id="qrcode"></div>
+
+  <!-- Library QRCode -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+  <script>
+    const canvas = document.getElementById('circleCanvas');
+    const ctx = canvas.getContext('2d');
+    const centerX = canvas.width/2;
+    const centerY = canvas.height/2;
+    const radius = 150;
+
+    // fungsi gambar lingkaran dasar
+    function drawCircle() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, 0, 2*Math.PI);
+      ctx.strokeStyle = "#333";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // fungsi plot busur
+    function plotArc(angle) {
+      drawCircle();
+      let rad = angle * Math.PI / 180;
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY);
+      ctx.arc(centerX, centerY, radius, 0, rad);
+      ctx.closePath();
+      ctx.fillStyle = "green";
+      ctx.fill();
+    }
+
+    // tombol aksi
+    document.getElementById('plotBtn').addEventListener('click', ()=>{
+      let angle = parseInt(document.getElementById('angle').value);
+      if (isNaN(angle) || angle < 0 || angle > 360) {
+        alert("Masukkan angka 0-360!");
+        return;
+      }
+      plotArc(angle);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', ()=>{
+      document.getElementById('angle').value = 0;
+      drawCircle();
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', ()=>{
+      let link = document.createElement('a');
+      link.download = "busur_lingkaran.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+
+    // inisialisasi
+    drawCircle();
+
+    // generate QR Code
+    new QRCode(document.getElementById("qrcode"), {
+      text: "Restu Dwiky Gustia Putra, NIM 230210101067, Animasi Busur lingkaran",
+      width: 200,
+      height: 200
+    });
+  </script>
+</body>
+</html>
